@@ -1,5 +1,3 @@
-import org.sourcegrade.jagr.gradle.task.grader.GraderRunTask
-
 plugins {
     alias(libs.plugins.algomate)
 }
@@ -21,13 +19,6 @@ submission {
 }
 
 dependencies {
-    implementation(libs.fopbot)
-}
-
-tasks {
-    withType<GraderRunTask> {
-        doFirst {
-            throw GradleException("No public tests are provided for this exercise. For more information, please refer to the Moodle section 'Übungen' -> 'Informationen zu Tests'.")
-        }
-    }
+    implementation(libs.tamboui)
+    implementation(libs.tamboui.jline)
 }
